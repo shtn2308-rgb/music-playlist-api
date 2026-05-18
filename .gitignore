@@ -1,0 +1,9 @@
+venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+music_playlist.db
+test.db
+.DS_Store
