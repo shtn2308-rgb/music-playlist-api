@@ -1,4 +1,4 @@
-name: Deploy to AWS EC2
+name: FastAPI CI/CD
 
 on:
   push:
@@ -6,19 +6,20 @@ on:
       - main
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Deploy to AWS server
-        uses: appleboy/ssh-action@v1.0.3
+      - name: Repository kodini olish
+        uses: actions/checkout@v4
+
+      - name: Python o‘rnatish
+        uses: actions/setup-python@v5
         with:
-          host: ${{ secrets.AWS_HOST }}
-          username: ${{ secrets.AWS_USER }}
-          key: ${{ secrets.AWS_SSH_KEY }}
-          script: |
-            cd /home/ubuntu/music-playlist-api
-            git pull origin main
-            source venv/bin/activate
-            pip install -r requirements.txt
-            sudo systemctl restart music-api
+          python-version: "3.12"
+
+      - name: Kutubxonalarni o‘rnatish
+        run: pip install -r requirements.txt
+
+      - name: Testlarni ishga tushirish
+        run: PYTHONPATH=. pytest
