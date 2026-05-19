@@ -8,7 +8,7 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title=settings.APP_NAME,
     description=(
-        "Qo‘shiqlar va playlistlarni boshqaradigan FastAPI backend API. "
+        "Qo‘shiqlar, playlistlarni boshqaradigan FastAPI backend API. "
         "Swagger endpointlari o‘zbekcha qilingan. PostgreSQL, Render deploy, "
         ".env va GitHub Actions CI/CD uchun tayyorlangan."
     ),
