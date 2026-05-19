@@ -10,7 +10,8 @@ app = FastAPI(
     description=(
         "Qo‘shiqlar va playlistlarni boshqaradigan FastAPI backend API. "
         "Swagger endpointlari o‘zbekcha qilingan. PostgreSQL, AWS EC2 deploy, "
-        "Nginx, systemd, .env va GitHub Actions CI/CD uchun tayyorlangan."
+        "Nginx, systemd, .env va GitHub Actions CI/CD uchun tayyorlangan. "
+        "AUTO DEPLOY TEST 🔥"
     ),
     version=settings.APP_VERSION,
 )
